@@ -1,5 +1,5 @@
 class NotesController < ApplicationController
-	before_action :set_note, only: [:show, :update. :destroy]
+	before_action :set_note, only: [:show, :update, :destroy]
 
 	def index
 		@notes = Note.recent
@@ -33,9 +33,14 @@ class NotesController < ApplicationController
 
 	def destroy
 		@note = Note.find(params[:id])
-	rescue ActiveRecord::RecordNotFound
-		render json: { error: "Note not found" }, status: :not_found
+		head :no_content
 	end
+
+	def set_note  # Added: missing set_note method
+    	@note = Note.find(params[:id])
+  	rescue ActiveRecord::RecordNotFound
+    	render json: { error: "Note not found" }, status: :not_found
+  	end
 
 	def note_params
 		params.require(:note).permit(:title, :content)
