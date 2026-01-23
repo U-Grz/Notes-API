@@ -36,6 +36,8 @@ class NotesController < ApplicationController
 		head :no_content
 	end
 
+	private
+
 	def set_note  # Added: missing set_note method
     	@note = Note.find(params[:id])
   	rescue ActiveRecord::RecordNotFound
